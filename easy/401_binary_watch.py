@@ -1,0 +1,13 @@
+class Solution:
+    def readBinaryWatch(self, turnedOn: int) -> list[str]:
+        results = []
+        for h in range(12):
+            for m in range(60):
+                if (bin(h) + bin(m)).count("1") == turnedOn:
+                    results.append(f"{h}:{m:02d}")
+        return results
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.readBinaryWatch(1))
